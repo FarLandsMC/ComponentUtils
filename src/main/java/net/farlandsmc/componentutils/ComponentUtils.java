@@ -335,8 +335,8 @@ public class ComponentUtils {
      */
     @Contract(pure = true)
     public static @NotNull TranslatableComponent convertPlayers(@NotNull TranslatableComponent c, Function<UUID, ? extends ComponentLike> converter) {
-        return c.args(
-            c.args()
+        return c.arguments(
+            c.arguments()
                 .stream()
                 .map(a -> {
                     HoverEvent<?> hover = a.asComponent().hoverEvent();
@@ -644,7 +644,7 @@ public class ComponentUtils {
     public static Component applyStyle(Component comp, String style) {
         var out = comp;
         if (style != null && !style.isBlank()) {
-            String[] styles = style.split("[^\\w#!]+"); // Don't just split on ' ' so that we're lenient about what we accept: "a,b,c" == "a b c"
+            String[] styles = style.split("[^\\w#!-]+"); // Don't just split on ' ' so that we're lenient about what we accept: "a,b,c" == "a b c"
             for (var s : styles) {
                 if (s.startsWith("#")) { // Hex colour value
                     var col = TextColor.fromCSSHexString(s);
