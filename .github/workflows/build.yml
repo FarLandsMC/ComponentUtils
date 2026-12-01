@@ -15,7 +15,7 @@ jobs:
     - name: setup JDK 21
       uses: actions/setup-java@v6
       with:
-        java-version: '21'
+        java-version: '25'
         distribution: 'temurin'
         cache: maven
 
@@ -30,9 +30,9 @@ jobs:
     - name: setup JDK 21
       uses: actions/setup-java@v6
       with:
-        java-version: '21'
+        java-version: '25'
         distribution: 'temurin'
         cache: maven
 
-    - name: build
+    - name: test
       run: mvn -B test --file pom.xml

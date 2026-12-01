@@ -1,5 +1,6 @@
 package net.farlandsmc.componentutils;
 
+import net.kyori.adventure.builder.AbstractBuilder;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -14,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
  *
  * @author Majekdor
  */
-public interface MiniMessageWrapper extends Buildable<MiniMessageWrapper, MiniMessageWrapper.Builder> {
+public interface MiniMessageWrapper extends Buildable<MiniMessageWrapper.Builder> {
 
     /**
      * <p>Gets a simple instance.</p>
@@ -105,7 +106,7 @@ public interface MiniMessageWrapper extends Buildable<MiniMessageWrapper, MiniMe
     /**
      * A builder for {@link MiniMessageWrapper}.
      */
-    interface Builder extends Buildable.Builder<MiniMessageWrapper> {
+    interface Builder extends AbstractBuilder<MiniMessageWrapper> {
 
         /**
          * Whether gradients on the final string should be parsed.
